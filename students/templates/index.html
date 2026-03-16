@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %} students Records {% endblock title %}
+
+{% block content %}
+
+<!--
+{% for students in employees %}
+<p>{{ students.name }} - {{ students.email }} - {{ students.contact }}</p>
+{% endfor %}
+-->
+
+<span><a href="/addnew" class="btn btn-primary">Add New Record</a></span>
+<br><br>
+<hr>
+<br>
+
+<div class="col-md-12">
+    <div class="table-responsive">
+        <table id="bootstrapdatatable" class="table table-striped table-bordered" width="100%">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>students Name</th>
+                    <th>students Email</th>
+                    <th>students Contact</th>
+                    <th>students age</th>
+                    <th>Valid or Not Valid</th>
+                    <th>Edit</th>
+                    <th>Delete </th>
+
+                </tr>
+            </thead>
+            <tbody>
+              {% for student in studentss %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.contact }}</td>
+                    <td>{{ student.age }}</td>
+                    <td>
+                        {% if student.contact|length == 10 %}
+
+                        {{ student.contact|length }} - Vaild
+
+                        {% else %}
+
+                        {{ student.contact|length }} - In Valid
+
+                        {% endif %}
+                    </td>
+                    <td><a href="/edit/{{ student.id }}" class="btn btn-primary">Edit</a></td>
+                    <td><a href="/delete/{{ student.id }}" class="btn btn-danger">Delete</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+{% endblock content %}
